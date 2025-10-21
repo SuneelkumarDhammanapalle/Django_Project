@@ -1,0 +1,148 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+<style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+ background-color: #c62828;
+background-color: #fff3e0;
+color: #b71c1c;
+<!--border-bottom: 3px solid #f44336;-->
+
+  height: 50px;
+    }
+
+    nav {
+      background-color: lightgrey;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: black;
+      margin: 0 15px;
+      font-family: cursive, bold;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      display: flex;
+    }
+
+    .left-column {
+      width: 200px;
+      background-color: black;
+<!--      padding: 10px;-->
+    }
+main {
+    flex: 1;
+    position: relative;
+    padding: 30px;
+    overflow: auto;
+    max-height: 450px;
+    color: white;
+    font-family: bold;
+  }
+
+  main::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("{% static 'Images/celeb4.jpg' %}") no-repeat center center / cover;
+    filter: blur(8px);
+    z-index: -1;
+  }
+
+    .right-column {
+      width: 200px;
+      background-color: black;
+<!--      padding: 10px;-->
+    }
+
+    footer {
+      background-color: lightgrey;
+      color: black;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+    }
+  </style>
+
+</head>
+<body>
+<header>
+    <h1>
+  HELPING HANDS
+  </h1>
+
+  </header>
+
+  <nav>
+    <a href="{% url 'home' %}">Home</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+    <a href="{% url 'reg' %}">Register</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+      <a href="{% url 'login' %}">Login</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+<!--    <a href="{% url 'group' %}">Search</a>&emsp;&emsp;&emsp;&emsp;&emsp;-->
+    <a href="{% url 'aboutus' %}">About Us</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+  </nav>
+
+  <div class="container">
+    <div class="left-column">
+        <img src= "{% static 'Images/4k.png' %}" width="100%" height="100%">
+    </div>
+       <main>
+           <h3><span style="color: maroon;  align:left;" >Who We Are</span></h3>
+<p>Welcome to HELPING HANDS, a platform dedicated to saving lives through the power of voluntary blood
+donation. We believe that a simple act of kindness — like donating blood — can bring hope, healing,
+and a second chance at life to someone in need. Our mission is to make blood donation more accessible,
+    transparent, and compassionate for everyone involved.</p>
+
+           <h3><span style="color: maroon; align:left">Our Purpose</span></h3>
+           <p><span>HELPING HANDS</span> was founded with the goal of building a trusted bridge between generous donors and
+patients in urgent need. By encouraging awareness and breaking the myths surrounding blood donation,
+we aim to promote a culture where donating blood becomes a regular, selfless habit for all healthy
+    individuals.</p>
+
+           <h3><span style="color: maroon; align:left">How We Work</span></h3>
+<p>Our platform helps connect verified blood donors with hospitals, emergency requests, and blood banks
+in real time. We provide tools to make the donation process easy and organized — from donor registration
+to matching and location tracking. We also host local blood drives, awareness events, and partner with
+    institutions to encourage mass participation.</p>
+
+           <h3><span style="color: maroon;align:left ">Why Blood Donation Matters</span></h3>
+<p>Blood cannot be manufactured — it must come from generous individuals like you. Every drop donated can
+save up to three lives. Whether it’s for accident victims, surgeries, cancer treatments, or children with
+blood disorders — your donation makes a direct and meaningful impact. At HELPING HANDS, we work to ensure
+    that this vital resource is always within reach.</p>
+
+           <h3><span style="color: maroon; align:left">Join the Movement</span></h3>
+<p>We invite you to become part of the HELPING HANDS family — as a donor, volunteer, or supporter. Together,
+we can eliminate blood shortages, raise awareness, and create a nationwide network of lifesavers. No act
+is too small. When you give blood, you're not just donating — you're giving someone a future.</p>
+           </main>
+      <div class="right-column">
+      <img src= "{% static 'Images/lady.png' %}" width="100%" height="100%">
+    </div>
+  </div>
+<footer>
+    <p>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;Copy Rights-suneelkumar17264@gmail.com<br>contact-9347807471</p>
+  </footer>
+
+</body>
+</html>

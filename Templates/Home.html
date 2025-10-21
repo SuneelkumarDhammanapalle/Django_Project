@@ -1,0 +1,133 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Webpage</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+<!--   .header-title {-->
+<!--  display: flex;-->
+<!--  align-items: center;-->
+<!--  justify-content: center;-->
+<!--&lt;!&ndash;  gap: 5px;&ndash;&gt;-->
+<!--  font-size: 39px;-->
+<!--  color: red;-->
+<!--  line-height: 1;-->
+<!--  margin: 0;-->
+<!--  padding: 10px;-->
+<!--}-->
+
+<!--.drop-icon {-->
+<!--  height: 35px;-->
+<!--  width: auto;-->
+<!--  vertical-align: middle;   /* ensures better baseline alignment */-->
+<!--  margin-top: 4px;          /* fine-tunes vertical alignment */-->
+<!--}-->
+
+
+
+
+    header {
+      flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+ background-color: #c62828;
+background-color: #fff3e0;
+color: #b71c1c;
+<!--border-bottom: 3px solid #f44336;-->
+
+  height: 50px;
+    }
+
+    nav {
+      background-color: lightgrey;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: black;
+      margin: 0 15px;
+      font-family: cursive, bold;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .left-column {
+      width: 250px;
+      background-color:#444;
+<!--      padding: 5px;-->
+      height: 500px;
+
+    }
+
+    main {
+      flex: 1;
+      padding: 5px;
+      background-color: #444;
+      height: 500px;
+    }
+    color{
+    }
+
+    footer {
+      background-color: lightgrey;
+      color: thickblack;
+      text-align: center;
+      padding: 1em;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+   <h1>
+  HELPING HANDS
+  </h1>
+
+
+
+  </header>
+
+  <nav>
+    <a href="{% url 'reg' %}">Register</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+    <a href="{% url 'login' %}">Login</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+    <a href="{% url 'admin_login' %}">Admin</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+    <a href="{% url 'group' %}">Search</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+    <a href="{% url 'aboutus' %}">About Us</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+  </nav>
+
+  <div class="container">
+    <div class="left-column">
+      <img src= "{% static 'Images/celeb3.jpg' %}" width="100%" height="100%">
+    </div>
+
+    <main>
+      <img src= "{% static 'Images/4k3.png' %}" width="100%" height="100%">
+        </main>
+  </div>
+
+  <footer>
+    <p>Copy Rights-suneelkumar17264@gmail.com<br>
+      contact-9347807471<br>
+      All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

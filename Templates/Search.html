@@ -1,0 +1,142 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Belongs</title>
+    <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+header {
+      flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+ background-color: #c62828;
+background-color: #fff3e0;
+color: #b71c1c;
+<!--border-bottom: 3px solid #f44336;-->
+
+  height: 50px;
+    }
+
+    nav {
+      background-color: lightgrey;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: black;
+      margin: 0 15px;
+      font-family: cursive, bold;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 20px;
+      background-color:#e3f2fd;
+      min-height: 400px;
+    }
+    form {
+    align: center;
+    background-color: #F5F5F5;
+    border: 2px solid black;
+    width:80%;
+    padding: 20px;
+    border-radius: 10px;
+    color: #333333;
+    }
+
+    footer {
+      background-color: lightgrey;
+      color: black;
+      padding: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<header>
+    <h1>
+  HELPING HANDS
+  </h1>
+
+  </header>
+<nav>
+    <a href="{% url 'home' %}">Home</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+<!--    <a href="{% url 'reg' %}">Register</a>&emsp;&emsp;&emsp;&emsp;&emsp;-->
+<!--    <a href="{% url 'login' %}">Login</a>&emsp;&emsp;&emsp;&emsp;&emsp;-->
+    <a href="{% url 'aboutus' %}">About Us</a>&emsp;&emsp;&emsp;&emsp;&emsp;
+
+  </nav>
+<main>
+<form action="{% url 'group' %}" method="get">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <th>BLOOD GROUP</th>
+            <td><select name="group">
+                <option>--Select--</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select></td>
+        </tr>
+        <tr>
+            <th colspan="2"><input type="submit" value="Check"></th>
+        </tr>
+    </table>
+</form>
+<h2 align="center">Filtered Details</h2>
+<table border="1" cellspacing="0" width="100%">
+    <tr bgcolor="#f8d7da">
+        <th>DONAR ID</th>
+        <th>DONAR NAME</th>
+        <th>DateOfBirth</th>
+        <th>GENDER</th>
+        <th>HOBBIES</th>
+        <th>BLOOD GROUP</th>
+         <th>Location</th>
+         <th>STATE</th>
+         <th>MOBILE</th>
+         <th>EMAIL</th>
+    </tr>
+    {% for i in donate %}
+    <tr bgcolor="lightgrey">
+        <td>{{ i.DonorID }}</td>
+        <td>{{ i.DonorName }}</td>
+        <td>{{ i.DateOfBirth }}</td>
+        <td>{{ i.Gender }}</td>
+        <td>{{ i.Hobbies }}</td>
+        <td>{{ i.BloodGroup }}</td>
+         <td>{{ i.Location }}</td>
+         <td>{{ i.State }}</td>
+         <td>{{ i.Mobile }}</td>
+         <td>{{ i.Email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+    </main>
+ <footer>
+    <p>Copy Rights-suneelkumar17264@gmail.com<br>
+      contact-9347807471<br>
+      All rights reserved.</p>
+  </footer>
+
+
+</body>
+</html>
